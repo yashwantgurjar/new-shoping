@@ -1,68 +1,70 @@
-import { useState,useEffect } from "react"
-import axios from "axios"
-import { useNavigate } from "react-router-dom"
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
+const Update = () => {
+  const [val, setVal] = useState([]);
+  const navigate = useNavigate();
 
-const Update=()=>{
+  const loadData = () => {
+    let api = "http://localhost:3000/Employee";
+    axios.get(api).then((res) => {
+      setVal(res.data);
+    });
+  };
 
-    const [val,setval]=useState([])
-    const navigate  =useNavigate()
+  useEffect(() => {
+    loadData();
+  }, []);
 
-    const loaddata=()=>{
-        let api="http://localhost:3000/Employee"
-        axios.get(api).then((res)=>{
-          setval(res.data)
-        })
-    }
+  const empDelete = (id) => {
+    let api = `http://localhost:3000/Employee/${id}`;
+    axios.delete(api).then(() => {
+      alert("Record deleted successfully");
+      loadData();
+    });
+  };
 
+  // ✅ Function for editing
+  const empEdit = (myid) => {
+    navigate(`/edit/${myid}`);
+  };
 
-    useEffect(()=>{
-        loaddata()
-    },[])
-
-    const empDelete=(id)=>{
-        let api=`http://localhost:3000/Employee/${id}`;
-        axios.delete(api).then((res)=>{
-         alert("record deleted suecssfully")
-         loaddata();
-        })
-    }
-
-
-    // const empEdit=(myid)=>{
-    //  navigate(`/Edit/${myid}`)
-    
-let sno=0;
-    let ans = val.map((key)=>{
-        sno++
-        return(
-            <>
-            <tr>
-                <td>{sno}</td>
-                <td>{key.empName}</td>
-                <td>{key.empNo}</td>
-                <td>{key.empCity}</td>
-                <td>{key.empSalary}</td>
-                <td>
-                    <button onClick={()=>{empDelete(key.id)}}>Delete</button>
-                </td>
-
-                <td>
-                    <button onClick={()=>{empEdit(key.id)}}>Edit</button>
-                </td>
+  return (
+    <>
+      <h1>This is update page</h1>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>S.No.</th>
+            <th>Name</th>
+            <th>No.</th>
+            <th>City</th>
+            <th>Salary</th>
+            <th>Delete</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {val.map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
+              <td>{item.empName}</td>
+              <td>{item.empNo}</td>
+              <td>{item.empCity}</td>
+              <td>{item.empSalary}</td>
+              <td>
+                <button onClick={() => empDelete(item.id)}>Delete</button>
+              </td>
+              <td>
+                <button onClick={() => empEdit(item.id)}>Edit</button>
+              </td>
             </tr>
-            
-            
-            </>
-        )
-    })
-    return(
-        <>
-        <h1>This is update page</h1>
-        {ans}
-        
-        </>
-    )
-}
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+};
 
 export default Update;

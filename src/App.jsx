@@ -6,31 +6,27 @@ import Search from "./pages/Search";
 import Update from "./pages/Update";
 import Edit from "./pages/Edit";
 
+const App = () => {
+  return (
+    <>
+      <h1>This is App page</h1>
 
-
-
-const App=()=>{
-    return(
-        <>
-        <h1>This is App page</h1>
-
-        <BrowserRouter>
+      <BrowserRouter>
         <Routes>
-          <Route  path="/"  element={<Layout/>}>
-          <Route index element={<Display/>}/>
-          <Route path="Display"  element={<Display/>}/>
-          <Route path="Insert"  element={<Insert/>}/>
-          <Route path="Search"  element={<Search/>}/>
-          <Route path="Update"  element={<Update/>}/>
-          <Route path="edit" element={<Edit/>}/>
-
-
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Display />} />
+          
+            <Route path="display" element={<Display />} />
+            <Route path="insert" element={<Insert />} />
+            <Route path="search" element={<Search />} />
+            <Route path="update" element={<Update />} />
+        
+            <Route path="edit/:id" element={<Edit />} />
           </Route>
         </Routes>
-        </BrowserRouter>
-        
-        </>
-    )
-}
+      </BrowserRouter>
+    </>
+  );
+};
 
 export default App;

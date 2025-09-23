@@ -2,58 +2,72 @@ import axios from "axios";
 import { useState } from "react";
 
 const Insert = () => {
-  const [input, setinput] = useState({
-    empname: "",
-    empno: "",
-    empcity: "",
-    empsalary: ""
+  const [input, setInput] = useState({
+    empNo: "",
+    empName: "",
+    empCity: "",
+    empSalary: ""
   });
 
-  const handelinput = (e) => {
-    let name = e.target.name;
-    let value = e.target.value;
-    setinput((values) => ({ ...values, [name]: value }));
+  const handleInput = (e) => {
+    const { name, value } = e.target;
+    setInput((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handelsubmit = (e) => {
-    e.preventDefault(); // prevent page reload
-    let api = "http://localhost:3000/Employee";
-    axios.post(api, input).then((res) => {
-      alert("Data inserted successfully");
-      // reset form
-      setinput({ empname: "", empno: "", empcity: "", empsalary: "" });
-    });
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const payload = {
+      empNo: Number(input.empNo),
+      empName: input.empName,
+      empCity: input.empCity,
+      empSalary: Number(input.empSalary)
+    };
+
+    axios.post("http://localhost:3000/Employee", payload)
+      .then((res) => {
+        alert("Data inserted successfully");
+        setInput({ empNo: "", empName: "", empCity: "", empSalary: "" });
+      })
+      .catch((err) => {
+        console.error("Error inserting data:", err);
+        alert("Failed to insert data");
+      });
   };
 
   return (
-    <form onSubmit={handelsubmit}>
+    <form onSubmit={handleSubmit}>
       <input
         type="text"
-        name="empname"
-        value={input.empname || ""}
-        onChange={handelinput}
-        placeholder="Employee Name"
-      />
-      <input
-        type="text"
-        name="empno"
-        value={input.empno || ""}
-        onChange={handelinput}
+        name="empNo"
+        value={input.empNo}
+        onChange={handleInput}
         placeholder="Employee No"
+        required
       />
       <input
         type="text"
-        name="empcity"
-        value={input.empcity || ""}
-        onChange={handelinput}
+        name="empName"
+        value={input.empName}
+        onChange={handleInput}
+        placeholder="Employee Name"
+        required
+      />
+      <input
+        type="text"
+        name="empCity"
+        value={input.empCity}
+        onChange={handleInput}
         placeholder="City"
+        required
       />
       <input
         type="text"
-        name="empsalary"
-        value={input.empsalary || ""}
-        onChange={handelinput}
+        name="empSalary"
+        value={input.empSalary}
+        onChange={handleInput}
         placeholder="Salary"
+        required
       />
       <button type="submit">Submit</button>
     </form>
@@ -61,3 +75,4 @@ const Insert = () => {
 };
 
 export default Insert;
+

@@ -1,3 +1,46 @@
 {
-  "Employee": []
+  "Employee": [
+    {
+      "id": 1,
+      "empNo": 12,
+      "empName": "Golu",
+      "empCity": "Katara",
+      "empSalary": 232323
+    },
+    {
+      "id": 2,
+      "empNo": 10,
+      "empName": "Jay",
+      "empCity": "Mumbai",
+      "empSalary": 2400
+    },
+    {
+      "id": 3,
+      "empNo": 141,
+      "empName": "Bhagwan",
+      "empCity": "Narmadapuram",
+      "empSalary": 700000
+    },
+    {
+      "id": 4,
+      "empNo": 10,
+      "empName": "What",
+      "empCity": "Kyapata",
+      "empSalary": 83737
+    },
+    {
+      "empName": "dhobi",
+      "empNo": "14",
+      "empCity": "ratibad",
+      "empSalary": "7000007",
+      "id": "c8c5"
+    },
+    {
+      "id": "9116",
+      "empNo": 10,
+      "empName": "sachin",
+      "empCity": "mumbai",
+      "empSalary": 100000000000000000
+    }
+  ]
 }
